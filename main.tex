@@ -1,0 +1,1092 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ve}{\varepsilon}
+
+\title[Mertens sums at multiple zeros]{Two-sided Mertens oscillation in number fields with multiple central zeros}
+\author{Kenan Jiang}
+\date{}
+\subjclass[2020]{Primary 11N64, Secondary 11M26, 11M41, 11Y35}
+\keywords{Mertens function, Dedekind zeta function, multiple zero, Artin representation, quaternion group}
+\hypersetup{pdftitle={Two-sided Mertens oscillation in number fields with multiple central zeros},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+
+\begin{abstract}
+Serre's totally real quaternion field with quadratic subfields
+of discriminants 5, 41 and 205
+has a double central zero of its Dedekind zeta function. We prove
+that its ideal Mertens sum divided by $\sqrt x\log x$ has upper
+limit greater than $0.3791$ and lower limit less than $-3.6960$.
+A nonnegative trigonometric polynomial detects two further double
+zeros whose contributions overcome the central term. A transfer
+criterion gives bounds of opposite signs exceeding $5196$ in
+absolute value after adjoining the cubic field of conductor 67.
+A four-dimensional symplectic Artin representation of root number
+$-1$ gives further examples, and also a limitation on what such
+tests can detect in a fixed frequency interval. The proofs use
+finite computations with error bounds.
+\end{abstract}
+\maketitle
+
+\section{The sign of a sum with a central term}
+
+For a number field $L$ put
+\[
+ M_L(x)=\sum_{N I\le x}\mu_L(I),\quad
+ A_r^\eta(L)=\limsup_{x\to\infty}
+ \frac{\eta M_L(x)}{\sqrt x(\log x)^{r-1}},
+ \qquad \eta\in\{+1,-1\}.
+\]
+The sum is over nonzero integral ideals, the norm is absolute and
+$\mu_L$ is the inverse of the constant function $1$ under ideal
+convolution. We count the endpoint in full. An estimate for
+$A_r^-$ gives an estimate for the negative of the lower limit.
+
+A real zero at $1/2$ can affect both the scale and the sign of a
+Mertens sum. The discussion in Hu, Kaneko, Martin and Schildkraut
+\cite[Theorem~2.10(c) and \S6]{HKMS} brings out the difficulty.
+Under the Riemann hypothesis for $\zeta_L$, a nonreal zero of
+multiplicity $r$ on the critical line gives an
+$\Omega_\pm(\sqrt x(\log x)^{r-1})$ result there when the central
+order is smaller. At equal orders one has to compare the sizes of
+the leading terms. We make this comparison unconditionally for
+several fields, starting with the example of Serre in
+\cite[\S6.2]{HKMS} and \cite[\S5.3.3]{Ng}.
+
+Let $B_q$ be the unique cubic subfield of the $q$th cyclotomic field
+for the primes $q$ in Table~\ref{tab:first}. Write
+\[
+ F=\Q\left(\sqrt{(5+\sqrt5)(41+\sqrt{205})}\right),\qquad F_q=FB_q .
+\]
+
+\begin{theorem}\label{th:first}
+The central order of $\zeta_L$ is the indicated integer $r$ in
+Table~\ref{tab:first}. Each numerical entry in the last two columns
+is a strict lower bound for the indicated upper limit.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{Serre's field and four composita. A dash means that no
+positive bound in that direction is asserted.}\label{tab:first}
+\centering
+\begin{tabular}{lrrrr}
+\hline
+$L$ & $[L:\Q]$ & $r$ & $A_r^+(L)$ & $A_r^-(L)$\\
+\hline
+$F$ & 8&2&0.3791&3.6960\\
+$F_{31}$ &24&2&1293.06&1293.57\\
+$F_{67}$ &24&2&5196.34&5198.33\\
+$F_{103}$ &24&2&18.70&24.21\\
+$F(\ii)$ &16&4&---&0.0005877\\
+\hline
+\end{tabular}
+\end{table}
+
+For the second construction let
+\[
+ K=\Q\left(\sqrt{(2+\sqrt2)(3+\sqrt3)}\right),\qquad
+ J=\Q(\ii,\sqrt[4]{30}).
+\]
+Their Galois groups are $Q_8$ and the dihedral group $D_4$ of
+order eight. Write $U$ for the subfield of $KJ$ fixed by the pair
+of nonidentity central elements. A noncentral involution of
+$\Gal(U/\Q)$ is specified up to conjugacy by its signs $g$ on
+$\sqrt2,\sqrt3,\ii,\sqrt{30}$, in this order. Put $U_g$ equal
+to the field fixed by one such involution.
+
+\begin{theorem}\label{th:second}
+Table~\ref{tab:second} gives the central orders and strict lower
+bounds in the same convention as Table~\ref{tab:first}. The five
+degree-sixteen fields are nonnormal and pairwise nonisomorphic.
+For each dash in Table~\ref{tab:second}, every positive-direction
+test of Proposition~\ref{prop:test} with frequencies of diameter
+at most 32 gives a strictly negative bound.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{The central product and its nonnormal subfields.}\label{tab:second}
+\centering
+\begin{tabular}{lrrrr}
+\hline
+$L$ & $[L:\Q]$ & $r$ & $A_r^+(L)$ & $A_r^-(L)$\\
+\hline
+$U$       &32&4&---&0.0268\\
+$U_{++-+}$&16&2&---&5.2963\\
+$U_{++--}$&16&2&0.3861&0.7131\\
+$U_{+-+-}$&16&2&---&1.3013\\
+$U_{-++-}$&16&2&0.6883&3.3662\\
+$U_{--+-}$&16&2&0.1750&0.3559\\
+\hline
+\end{tabular}
+\end{table}
+
+The bandwidth in Theorem~\ref{th:second} restricts the
+trigonometric tests. All higher-dimensional factors used here
+are induced from linear characters. The numerical work uses explicit
+inverse Mellin kernels and Fourier sums in the tradition of Booker
+\cite[\S5]{Booker}. Omar \cite{Omar,Omar2} studied central zeros
+in quaternion fields. We include proofs of the central orders as
+part of a calculation that also needs the sizes of derivatives at
+nonreal zeros.
+
+\section{A finite test and transfer to extensions}
+
+Write $\rho_\xi=1/2+\ii\xi$ and, for a fixed positive integer $r$, put
+\[
+ \cF_L(z)=\frac1{(z+1/2)\zeta_L(z+1/2)},\qquad
+ C_L(\xi)=\lim_{\sigma\downarrow0}\sigma^r\cF_L(\sigma+\ii\xi).
+\]
+We use $C_L$ only where the pole order is at most $r$, and it is
+zero at smaller orders. In particular $C_L(-\xi)=\overline{C_L(\xi)}$.
+The next argument is a finite version of the positivity method in
+oscillation problems, with the zero frequency retained. Compare
+the finite independence tests in \cite{BT}.
+
+\begin{proposition}\label{prop:test}
+Suppose $\zeta_L$ is zero free on the real interval $(1/2,1)$.
+Take distinct real $\lambda_j$ and a nonzero vector $(c_j)$.
+If the $C_L$ at all their differences exist, then
+\begin{equation}\label{eq:test}
+ A_r^\eta(L)\ \ge\
+ \frac{\eta\sum_{j,k} c_j\bar c_k C_L(\lambda_j-\lambda_k)}
+ {(r-1)!\sum_j|c_j|^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The Laplace transform of $g(t)=\e^{-t/2}M_L(\e^t)$ equals $\cF_L(z)$
+for $\Rea z>1/2$ by absolute convergence. The latter function is
+meromorphic and regular on the positive real axis, including the
+point corresponding to the pole of $\zeta_L$. If $A_r^\eta(L)$
+is $+\infty$ we are done. Otherwise, for large enough $K$,
+$h(t)=K(1+t^{r-1})-\eta g(t)$ is nonnegative on $[0,\infty)$.
+Its transform is regular along that same axis. If the abscissa of
+convergence were $a>0$, choose $b>a$ so close to $a$ that the
+Taylor disk of the transform at $b$ extends to a real point
+$b-v<a$, $v>0$. The expansion in $v$ has coefficients
+$\int_0^\infty t^j\e^{-bt}h(t)\,\dd t/j!$. Monotone convergence
+gives convergence at $b-v$, a contradiction. Thus the transform
+of $g$ converges absolutely in $\Rea z>0$ and agrees there with
+$\cF_L$ by continuation.
+
+Multiply any eventual inequality $\eta g(t)\le Yt^{r-1}$ by
+$\sigma^r\e^{-\sigma t}|\sum_j c_j\e^{-\ii\lambda_jt}|^2$ and
+integrate. Finite initial intervals cost $O(\sigma^r)$. At a
+difference $\xi$, the transform on the right contributes the
+factor $(r-1)!\sigma^r/(\sigma+\ii\xi)^r$. Letting $\sigma$
+decrease to zero leaves only its diagonal contributions, whereas
+the left side retains all leading coefficients. Taking the
+infimum over $Y$ proves \eqref{eq:test}, also ruling out $-\infty$.
+\end{proof}
+
+\begin{corollary}[Transfer]\label{cor:transfer}
+Let $\zeta_{L'}=\zeta_L H$, with $\zeta_L$ as in
+Proposition~\ref{prop:test} and of order $r$ at $1/2$ and at
+$\rho_\gamma$, $\gamma>0$. Suppose $H$ is holomorphic near
+$[1/2,1]$ and $\rho_\gamma$, and positive on the real interval.
+If $H(\rho_\gamma)\ne0$, then
+\begin{equation}\label{eq:trans}
+ A_r^\eta(L')\ge\frac1{(r-1)!}
+ \left(\frac{\eta C_L(0)}{H(1/2)}+
+       \frac{|C_L(\gamma)|}{|H(\rho_\gamma)|}\right).
+\end{equation}
+If $H(\rho_\gamma)=0$, both upper limits are infinite.
+\end{corollary}
+
+\begin{proof}
+Use frequencies $0,\gamma$ with coefficients of modulus one,
+choosing their phase difference to make the signed off-diagonal
+terms positive. The leading coefficients are divided by the
+corresponding values of $H$. If $H$ has order $a>0$ at
+$\rho_\gamma$, apply the test at order $r+a$. The diagonal
+vanishes, so both directions have a positive lower bound at that
+larger scale.
+\end{proof}
+
+Thus $|H(\rho_\gamma) C_L(0)|<H(1/2)|C_L(\gamma)|$ suffices.
+For a compositum with a linearly disjoint abelian extension of odd
+degree, the new factors over $L$ are entire Hecke functions in
+conjugate pairs. Their real product is nonnegative. Nonvanishing
+there and the size comparison are separate conditions. The
+examples below impose no uniform condition on a family of twists.
+
+We record two further consequences. If at $\ell\gamma$,
+$2\le\ell<m$, all poles have order less than $r$, take frequencies
+$j\gamma$, $0\le j<m$, and coefficients of moduli
+$\sin((j+1)\pi/(m+1))$ with constant phase increment. The sine
+addition formula gives
+\begin{equation}\label{eq:path}
+ A_r^\eta(L)\ge
+ \frac{\eta C_L(0)+2\cos(\pi/(m+1))|C_L(\gamma)|}{(r-1)!}.
+\end{equation}
+Here $m\ge2$ and the orders at zero and $\gamma$ are at most $r$.
+Conversely, if all orders in $[-T,T]$ are at most $r$, the
+positive-direction quotient in \eqref{eq:test} for frequencies
+of diameter at most $T$ is at most
+\begin{equation}\label{eq:cap}
+ B_r(T)=\frac{C_L(0)+2\sum_{0<\xi\le T}|C_L(\xi)|}{(r-1)!},
+\end{equation}
+where only nonzero terms are summed. Indeed the modulus of
+any Fourier coefficient of a nonnegative trigonometric polynomial
+is bounded by its constant term, by taking long interval means.
+This proves the same restriction for every nonzero nonnegative
+finite trigonometric polynomial with spectrum in $[-T,T]$.
+
+\section{Two quaternion fields}\label{sec:fields}
+
+We use arithmetic Frobenius and write $P_p(X)$ for the denominator
+of a local factor, $X=p^{-s}$. For a fundamental discriminant $D$
+let $L_D$ denote the primitive quadratic function of $(D/\cdot)$
+and put $L_1=\zeta$. The induction and product rules of Artin
+formalism and the abelian case of reciprocity identify each
+induction below with a Hecke function. In particular a nontrivial
+inducing character gives an entire completion of finite order
+and the usual functional equation. We use these classical results
+as in \cite{Milne,Booker}. Euler bounds on the right, reflection,
+Stirling's formula and the Phragm\'en--Lindel\"of theorem give
+polynomial growth of the uncompleted functions on fixed vertical
+strips away from poles.
+
+For $F$ and $K$ respectively write $z^2=ab$ with
+\[
+\begin{array}{c|cc|cc}
+ &a&b&N(a)&N(b)\\ \hline
+ F&(5+\sqrt5)/2&(41+\sqrt{205})/2&5&9\cdot41\\
+ K&2+\sqrt2&3+\sqrt3&2&6
+\end{array}
+\]
+where norms are in the individual quadratic fields. The four
+conjugates of $ab$ in the biquadratic field are distinct by
+expansion in the radical basis. In the first row $b$ has valuation
+one above 41, in the second above 3. These valuations persist on
+adjoining the other radical, where the extension is unramified
+at the indicated prime. In each case $a$ is a unit there. Thus
+$z$ generates a totally real octic field. The automorphisms
+changing the sign of the radical of $a$ or $b$ separately lift to
+\[
+ \sigma z=\sqrt{N(a)}\,b/z,\qquad
+ \tau z=\sqrt{N(b)}\,a/z .
+\]
+On $z$ the product $\sigma\tau$ gives $-3\sqrt{205}/z$ and
+$-2\sqrt3/z$, respectively. All three lifts square to the
+central sign change of $z$. This gives $Q_8$ in both rows.
+
+Let $V$ refer to the irreducible two-dimensional representation
+for $F$, and $V_0$ to the one for $K$. Each is induced from a
+faithful character of any cyclic subgroup of order four. Its
+determinant is one, it preserves an alternating form, and a
+noncentral element has eigenvalues $\ii,-\ii$. Complex conjugation
+acts trivially. The nonidentity central element acts by $-I$.
+
+\subsection*{The first plane representation}
+At 3 the two valuations of $b$ in the split quadratic algebra
+are 0 and 2, by its trace and norm. Thus there is no ramification
+above 3. With $\phi=(1+\sqrt5)/2$, $t=(1+\sqrt{41})/2$, we have
+\[
+ ab=41+18\phi+5\phi t\equiv(1+t+\phi t)^2\pmod4.
+\]
+As $ab$ is a unit at 2, the equation of $(z-1-t-\phi t)/2$
+has unit discriminant there. Only 5 and 41 ramify, each with
+cyclic tame inertia of order four since the image in the
+biquadratic quotient has order two. There are no invariants.
+Thus $N(V)=205^2=42025$ and $P_5=P_{41}=1$.
+At the other primes $P_p=1-vX+X^2$. The trace $v$ vanishes
+unless $p$ splits completely in $\Q(\sqrt5,\sqrt{41})$. In that
+case it is 2 or $-2$ according as $ab$ is a square or a nonsquare
+modulo a prime above $p$. Equivalently, at good reduction test
+whether $X^p=X$ modulo
+\[
+ X^8-205X^6+13940X^4-378225X^2+3404025 .
+\]
+The program checks separability and falls back to the square
+test if necessary. The regular representation gives
+\begin{equation}\label{eq:F}
+ \zeta_F=D_F L_V^2,\qquad D_F=\zeta L_5 L_{41}L_{205}.
+\end{equation}
+
+A second computation of the coefficients uses $\Z[\phi]$.
+This ring is norm Euclidean by rounding both coordinates, with
+absolute remainder norm at most $3/4$ after division. Its units
+are $\pm\phi^{\Z}$ since for a unit $1<u<\phi$ the difference
+of the two embeddings would have modulus at most
+$u+1/u<\sqrt5$. The signatures of units exhaust the four choices.
+Choosing a totally positive generator with embedding ratio in
+$[1,\phi^4)$ gives exactly $x+y\phi$ with $x>y\ge0$. Its norm is
+$x^2+y(x-y)$. At norms coprime to 205 use the character
+\[
+ \left(\frac{x+3y}{5}\right)
+ \iota\left(\left(\frac{x+7y}{x-6y}\right)^{10}\bmod41\right),
+ \qquad \iota(9)=\ii
+\]
+on the fourth roots of unity modulo 41, and set the value to zero
+at other norms. The two local factors cancel on $\phi$ and are
+trivial on $-1$. In $F/\Q(\sqrt5)$ the tame inertia orders are
+two above 5 and four at both primes above 41. A faithful character
+therefore has the quadratic restriction at 5 and mutually inverse
+quartic restrictions at 41 by conjugation. Class number one and
+trivial infinite components determine it up to inversion. Hence
+both choices give $L_V$. The two coefficient calculations agree
+through every cutoff used below.
+
+\section{The four-dimensional factor}\label{sec:four}
+
+The splitting field $J$ of $X^4-30$ has degree eight by
+Eisenstein at 3 and the reality of the pure quartic field.
+Rotation of the fourth root by $\ii$ and complex conjugation
+give $D_4$. Its irreducible plane representation $W$ is
+orthogonal of determinant $\chi_{-4}$, induced from a faithful
+character of the rotation subgroup. The quadratic subfields of
+$K$ have square classes $2,3,6$, and those of $J$ have classes
+$-1,30,-30$. A nontrivial intersection would have a nontrivial
+2-group as Galois group and contain a quadratic field. Hence
+$\Gal(KJ/\Q)=Q_8\times D_4$. The outer tensor product
+$R=V_0\boxtimes W$ is irreducible, induced from a character of
+$C_4\times C_4$ and symplectic. Its real gamma shifts are
+$0,0,1,1$, since complex conjugation acts by a reflection on $W$.
+
+\begin{proposition}\label{prop:cond}
+The conductor of $R$ is $2^{12}3^2 5^4=23040000$. Its local
+denominators at $2,3,5$ are $1,1+X^2,1$, respectively.
+\end{proposition}
+
+\begin{proof}
+The radicals allow ramification only at these three primes.
+At 2 make the unramified base change to $E=\Q_2(\sqrt{-3})$,
+which preserves the inertia filtration and the conductor
+exponent. Then
+\[
+ E(\sqrt2,\sqrt3)=E(\ii,\sqrt2)=E(\ii,\sqrt{30}),
+\]
+since $-15\equiv1\bmod8$ is a square in $\Q_2$. These extensions
+of $E$ are biquadratic, as all three quadratic subfields of
+$\Q_2(\ii,\sqrt2)$ are ramified. The two projective representations
+of the absolute group of $E$ have this same fixed field. They are
+conjugate with the generators labelled. Indeed, put the first
+projective involution in diagonal form with entries $1,-1$. A
+second independent commuting projective involution must swap the
+two lines and can be made the interchange matrix by diagonal
+conjugation. Thus $W|_E\simeq\lambda V_0|_E$ for a character
+$\lambda$, since the scalar ratios are multiplicative. Determinants
+give $\lambda^2=\chi_{-4}|_E$. The tensor square of $V_0$ is the
+sum of the four linear characters of $Q_8$. Each of the four
+constituents of $R|_E$ consequently has square of conductor
+exponent two, by the discriminant of the Eisenstein equation
+$X^2+2X+2$ for $\ii-1$.
+
+Under local reciprocity \cite[Ch.~I]{Milne}, put
+$U_j=1+2^j\mathcal O_E$. Then $U_1^2\subseteq U_2$ and
+$U_2^2=U_3$, the equality following by solving $u+2u^2=v$ by
+Hensel's lemma. A character whose square has exponent two is
+therefore trivial on $U_3$ and nontrivial on $U_2$. This gives
+four exponents of three and no inertia invariants.
+
+At 3 the tame cyclic inertia projects onto order-four subgroups
+on both sides. For $K$ use the order-two image in the
+biquadratic field, and for $J$ use total ramification in the pure
+quartic and the unramified extension by $\ii$. Each plane has
+inertia eigenvalues $\ii,-\ii$. Its two lines are exchanged by
+Frobenius, which acts on inertia by cubing. The Frobenius squares
+are $-I,I$ by the respective determinants $1,-1$. On the two
+tensor invariant lines Frobenius interchanges the lines and
+squares to $-I$. This gives $1+X^2$ and exponent two. At 5 only
+$W$ ramifies, with tame order-four inertia and no invariants.
+\end{proof}
+
+For unramified $p$ write $v,w$ for the plane traces and
+$d=\chi_{-4}(p)$. Then
+\[
+ P_p=1-vwX+\big((v^2-2)d+w^2\big)X^2-vwdX^3+X^4.
+\]
+For $v$ use the test of Section~\ref{sec:fields} with square
+classes 2 and 3 and octic $X^8-24X^6+144X^4-288X^2+144$.
+For $p\equiv1\bmod4$ the residues $1,-1$ of $30^{(p-1)/4}$
+give $w=2,-2$ respectively, and $w=0$ in all remaining cases.
+As a check, when both images are central the denominator is
+$(1-sX)^4$, with $s$ the quadratic symbol of
+$(2+\sqrt2)(3+\sqrt3)\sqrt{30}$ modulo $p$. Otherwise it is
+$(1-sX^2)^2$, where the sign is determined by $(V_0(\mathrm{Frob}_p)\otimes
+W(\mathrm{Frob}_p))^2=sI$. The quaternion square is $-I$ off
+the center, and the dihedral square is $-I$ only for rotations
+of order four. Both images are central exactly for the classes
+$1,49\bmod120$. Recursion at prime powers and multiplicativity
+give 17344 nonzero coefficients through 3000000, of total
+absolute value 75469.
+
+\subsection*{Subfields}
+The kernel of $R$ is the diagonal center of order two, since
+a tensor product equal to the identity has scalar factors.
+The quotient $G=\Gal(U/\Q)$ has order 32. Its center and
+commutator subgroup coincide and have order two, as follows by
+commuting with the two factors separately. Its abelian quotient
+corresponds to $\Q(\sqrt2,\sqrt3,\ii,\sqrt5)$. Its sixteen linear
+characters and $R$ exhaust the sum of squares of degrees. Define
+\[
+\begin{split}
+ S_*&=\{-4,8,-8,12,-3,5,-20,24,-24,40,-40,60,-15,120,-120\},\\
+ D_S&=\zeta\prod_{d\in S}L_d,\qquad \zeta_U=D_{S_*} L_R^4 .
+\end{split}
+\]
+These discriminants come from the fifteen nontrivial products of
+the four square classes.
+
+For a nonidentity sign label $g=(x,y,j,z)$ the two lifts differ by
+the central element and are conjugate, by a nontrivial commutator.
+They are involutions precisely when their two component squares
+agree, equivalently when
+\[
+ (x=y=1)\quad\Longleftrightarrow\quad(j=-1\ \text{or}\ z=1).
+\]
+The five possibilities are those of Table~\ref{tab:second}. Their
+subgroups are nonnormal. The trace of such an involution on $R$
+is zero, so the invariant dimension is two. By Frobenius reciprocity
+\[
+ \zeta_{U_g}=D_{S_g}L_R^2,\qquad
+ S_g=\{d\in S_*:g\text{ fixes }\sqrt d\}.
+\]
+The sign on $\sqrt5$ is $xyz$. The five different sets of
+quadratic subfields distinguish the five isomorphism classes.
+
+\section{Finite zero information and the oscillation bounds}
+
+We give the numerical input in a form that separates the finite
+zero problems from the passage to infinity. Detailed proofs and
+the files for reproducing them are in the appendices.
+
+\begin{lemma}\label{lem:zeros}
+The signs of the functional equations of $L_V,L_R$ are $-1$.
+Their central zeros are simple and
+\begin{align*}
+ 1.65218679617368963&<L'_V(1/2)<1.65218679617368965,\\
+ 3.039710032448451909&<L'_R(1/2)<3.039710032448451910 .
+\end{align*}
+In each row of Table~\ref{tab:zeros} all nontrivial zeros at
+$|\Ima s|\le T$ are simple and on the critical line, none at
+height $\pm T$. The table gives the central order, the number
+of positive ordinates and the total multiplicity of the factor.
+The last column bounds the modulus of the derivative of the
+uncompleted function at the noncentral zeros.
+\end{lemma}
+
+\begin{table}[ht]
+\caption{Individual factors. The last row combines the fifteen
+separate counts, with no coincidences.}\label{tab:zeros}
+\centering
+\begin{tabular}{lrrrrc}
+\hline
+Factor&$T$&Order&Positive&Total&$|L'|$\\
+\hline
+$\zeta$ &256&0&111&222&$(0.79,6)$\\
+$L_5$ &256&0&176&352&$(0.98,11)$\\
+$L_{41}$&256&0&261&522&$(0.99,20)$\\
+$L_{205}$&256&0&327&654&$(1.13,28)$\\
+$L_V$ &256&1&653&1307&$(2.29,42)$\\
+$L_R$ &32&1&99&199&$(2.74,42)$\\
+$L_d,\ d\in S_*$&32&0&271&542&---\\
+\hline
+\end{tabular}
+\end{table}
+
+For $\zeta_F$ up to height 256 the positive ordinates comprise
+875 simple and 653 double zeros. The minimum positive spacing
+lies between $9660520\cdot10^{-12}$ and $9660521\cdot10^{-12}$.
+Including the center and both signs gives total multiplicity 4364. For $\zeta_U$
+at height at most 32 the corresponding union has $4+271+99=374$
+positive ordinates. Their minimum spacing is strictly between
+$9251416\cdot10^{-10}$ and $9251417\cdot10^{-10}$. These assertions follow by
+sorting the intervals of Appendix~\ref{app:zero}. In particular
+the required real intervals are free of zeros. Wherever
+$\zeta_L=D L_\pi^r$ with $D(\rho_\xi)\ne0$ and $L_\pi$ having
+a simple zero there, the coefficient is
+\begin{equation}\label{eq:coeff}
+ C_L(\xi)=\frac1{\rho_\xi D(\rho_\xi)L'_\pi(\rho_\xi)^r}.
+\end{equation}
+Raising the linear Taylor coefficient to a power introduces no
+factorial. The Abel integral still contributes $1/6$ when $r=4$.
+
+\begin{proof}[Proof of Theorem~\ref{th:first}]
+Index positive zeros from zero. Take $a,b$ from rows 650 and 72
+of the $L_V$ table, about $254.735061053834$ and $37.5056837588685$.
+Equation \eqref{eq:coeff} and the interval calculations below give
+\begin{align*}
+ -1.65847&< C_F(0)<-1.65846,\\
+ 1.46618&< |C_F(a)|<1.46619,\qquad
+ 0.91631< |C_F(b)|<0.91632 .
+\end{align*}
+Neither of these individual moduli exceeds the central magnitude.
+Use the fourteen points $P_j=jb$, $Q_j=a-jb$ for $0\le j\le6$.
+All 91 absolute differences lie in $(0,256)$ for distinct points.
+Only $P_0,Q_0$ at distance $a$, and the twelve consecutive pairs
+in the two rows at distance $b$, meet a zero ordinate. For the
+integer comparison, use units $2^{-65}$, in which each ordinate
+has odd center and radius one. For $ia+jb$ compare its absolute
+center with all 1528 centers using radius $|i|+|j|+1$. The
+thirteen matches are identities.
+
+Fix $\eta$ and choose $\alpha,\beta$ so that
+$\eta\e^{\ii\alpha}C_F(a)$ and $\eta\e^{\ii\beta}C_F(b)$ are
+positive. With $t=5/8$ put
+\[
+ c(P_j)=t^j\e^{\ii j\beta},\qquad
+ c(Q_j)=t^j\e^{\ii(\alpha-j\beta)}.
+\]
+The two rows run in opposite directions. Thus in \eqref{eq:test}
+the term added to $\eta C_F(0)$ strictly exceeds
+\[
+ \frac{1.46618+2(0.91631)\sum_{j=0}^5 t^{2j+1}}
+      {\sum_{j=0}^6t^{2j}}
+ =\frac{1434137915413523}{703837018506250}>2.03759.
+\]
+This gives both assertions for $F$.
+
+For $F_q$ disjointness follows from the coprime degrees. If
+$\chi$ is a cubic character of conductor $q$ and
+$\chi_1=1$, Artin formalism gives
+\begin{equation}\label{eq:twist}
+ H_q=\frac{\zeta_{F_q}}{\zeta_F}=
+ \prod_{\psi=\chi,\bar\chi}
+ \left(L(V\otimes\psi)^2
+       \prod_{d\in\{1,5,41,205\}}L(\chi_d\psi)\right).
+\end{equation}
+The degree-one conductors are $dq$, all characters even.
+The plane twists have conductor $(205q)^2$, since inertia has no
+invariants at the original ramified primes or at $q$, where it
+acts by tame scalars. Their coefficients are $a_n\psi(n)$ for
+the coefficients $a_n$ of $L_V$. Induction commutes with twisting
+by restricting the character to the inducing subgroup.
+
+Appendix~\ref{app:extension} proves positivity on $[1/2,1]$ and
+gives the following values, shown approximately for orientation.
+\[
+\begin{array}{rcc}
+q&H_q(1/2)&|H_q(\rho_b)|\\ \hline
+31&6.549164916&0.00070849451\\
+67&1.662249600&0.00017630358\\
+103&0.601165392&0.042697138
+\end{array}
+\]
+In particular the orders at $1/2$ and $\rho_b$ stay two.
+Use \eqref{eq:trans} with $0.91631$ in the numerator and the
+appropriate endpoint of the enclosure of $C_F(0)$, keeping the
+full enclosures of the two denominators. This gives the three
+pairs of strict bounds in the table.
+
+Finally $F$ is real and the new factor on adjoining $\ii$ is
+\[
+ L_{-4}L_{-20}L_{-164}L_{-820} L_*^2,\qquad
+ L_*=L(V\otimes\chi_{-4}).
+\]
+The conductor of $L_*$ is $820^2$, since at 2 the exponent
+of $\chi_{-4}$ is doubled on the unramified plane. Both real
+gamma shifts become one. Appendix~\ref{app:extension} proves
+positivity of the four linear factors on $[1/2,1]$, and a simple
+central zero with no further real zero there for $L_*$. Thus the
+central order becomes four. With $A$ the product of the four
+linear values at $1/2$, the single frequency zero gives
+\[
+ A_4^-(F(\ii))\ge\frac{-C_F(0)}{6 A L_*'(1/2)^2}>0.0005877,
+\]
+where $C_F$ is still evaluated at order two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:second}]
+By Section~\ref{sec:four} and Lemma~\ref{lem:zeros} each of the
+199 zeros of $L_R$ contributes order $r$ in the corresponding
+field. The remaining nontrivial zeros through height 32 are simple.
+The table below gives the number $n_1$ of positive simple zeros,
+the total $2n_1+199r$, a row $j$ of the positive $L_R$ table,
+and the length $m$ for \eqref{eq:path}. The last column gives
+strict upper bounds in \eqref{eq:cap} where needed.
+\[
+\begin{array}{crrrrr}
+ L& n_1&\text{Total}&j&m&B_r(32)\\ \hline
+ U&275&1346&26&3&<-0.0114\\
+ U_{++-+}&138&674&26&3&<-3.0646\\
+ U_{++--}&138&674&0&31&\\
+ U_{+-+-}&116&630&90&2&<-0.3179\\
+ U_{-++-}&110&618&90&2&\\
+ U_{--+-}&137&672&34&3&
+\end{array}
+\]
+For a chosen row of center $c$ in units $2^{-65}$,
+$\ell(c+1)<32\cdot 2^{65}$ for $1\le\ell<m$. Comparing $\ell c$
+with the 374 centers using radius $\ell+1$ finds just the
+original row at $\ell=1$ and no other match. Apply \eqref{eq:coeff}
+at the center and all 99 positive ordinates. More explicitly, if
+$w_j$ denotes the absolute value at row $j$ and $w_*$ the signed
+central value, the two lower bounds are computed as
+\[
+ \frac{2\cos(\pi/(m+1))w_j\pm w_*}{(r-1)!}.
+\]
+For instance $U_{++--}$ gives $w_*$ about $-0.163482$ and
+$w_0$ about $0.276163$. The full ball comparisons in
+\code{orders32.py} give Table~\ref{tab:second} and the three
+upper bounds just displayed. The finite bandwidth assertion now
+follows from \eqref{eq:cap}.
+\end{proof}
+
+\appendix
+\section{Proof of the finite zero lemma}\label{app:zero}
+\renewcommand{\arraystretch}{1.18}
+
+We detail the error bounds so that the integer tables can be
+regenerated. In this appendix the zeta row can also be checked
+directly by FLINT's rigorous Riemann zero count, isolations and
+first-order zeta series, as done in \code{polar.py}. This gives
+111 positive zeros to 256 and checks each derivative. The remaining
+rows use only the kernels described below for counting.
+
+\subsection*{Normalization and signs}
+Write $\Lambda=GL$, where a positive multiplicative constant in $G$
+is immaterial. For degree $d$ put $A=d\pi/4$. We use the duplication
+formula when $d=4$, giving
+\[
+ \begin{array}{c|ccc}
+ &G(s)&\lambda&l\\ \hline
+ V&\lambda^{-s}\Gamma(s/2)^2&\pi/205&2\\
+ R&\lambda^{-s}\Gamma(s)^2&4\pi^2/4800&1\\
+ \chi_D&\lambda^{-s/2}\Gamma((s+\nu)/2)&\pi/|D|&-
+ \end{array}
+ \qquad \nu=\mathbf{1}_{D<0}.
+\]
+Set $h_0(z)=(2\pi\ii)^{-1}\int_{(2)}
+ \Lambda(s)\e^{-(s-1/2)z}\,\dd s$.
+The gamma factors give decay $\e^{-A|\Ima s|}$ up to powers.
+Contour translation to the critical line is valid for
+$|\Ima z|<A$. By the functional equation,
+$h_0(-\bar z)=\ve\overline{h_0(z)}$. Put $q\ve=\bar q$,
+$|q|=1$, $h=qh_0$. For $z=x+\ii y$ the explicit kernels are
+\begin{align}
+ h_0(z)&=l^2\e^{z/2}\sum_n a_n
+ \int_{\R}\exp\big(-\e^{\ii ly/2}
+ [(\lambda n\e^{x-v})^l+\e^{lv}]\big)\,\dd v
+ \label{eq:double}\\
+ &=2l\e^{z/2}\sum_n a_n K_0(2(\lambda n)^{l/2}\e^{lz/2}),
+ \nonumber\\
+ h_{0,D}(z)&=2\lambda^{\nu/2}\e^{(\nu+1/2)z}
+  \sum_n n^\nu\chi_D(n)\exp(-\lambda n^2\e^{2z}).
+ \label{eq:single}
+\end{align}
+Indeed $l\exp(-\e^{lv})$ has bilateral Laplace transform
+$\Gamma(s/l)$. Convolution gives the real formula, and
+substitution $lv-l(x+\log(\lambda n))/2$ gives the integral for
+$K_0$ \cite[10.32.9]{DLMF}. Splitting the angle equally gives
+the analytic continuation, justified by the bounds below.
+The single gamma formula follows by substitution. All sums start
+at one. The local eigenvalue bound gives
+$\sum|a_n|n^{-\sigma}\le\zeta(\sigma)^d$ for $\sigma>1$.
+
+The quadratic signs are $+1$ by the quadratic zeta quotient.
+For $V,R$ evaluate the unphased kernel at $\log 2,-\log 2$
+without using reflection. The respective pairs have opposite
+signs, the first values exceeding 4 and 1 respectively.
+Thus both signs are $-1$. Here are explicit tails before the
+factor $\sqrt Y$, $Y=\e^x$. Use
+$K_0(u)\le\sqrt{\pi/(2u)}\e^{-u}$ by $\cosh t\ge1+t^2/2$.
+For $V$ put $v=0.015$, $d_0=1-\e^{-v}$, and take
+$\lceil124/(2\lambda Y)\rceil\le9000$ terms. Since
+$2\lambda Y>v$ and $|a_n|\le n$, the tail is at most
+$44\e^{-124}(9001/d_0+1/d_0^2)$.
+For $R$ use 500000 terms. The argument $u_n$ exceeds $\sqrt n/8$
+and exceeds 90 on the tail. Since
+$\sum |a_n|\e^{-u_n/2}\le\zeta(2)^4(64/\e)^4<10^7$, the tail
+is at most $8\cdot10^7\e^{-45}$.
+
+Take $q=-\ii$ for both negative signs and $q=1$ for the
+quadratics. Fourier inversion and moving the integration line
+give, for $0\le\alpha<A$,
+\begin{equation}\label{eq:H}
+ H(t)=q\e^{\alpha t}\Lambda(1/2+\ii t)
+ =\int_{\R} h(x+\ii\alpha)\e^{\ii tx}\,\dd x .
+\end{equation}
+The kernels have double exponential tails on every closed narrower
+strip by \eqref{eq:double}--\eqref{eq:single}, reflection and
+the arithmetic-geometric mean inequality, so complex $t$ is allowed.
+For real $t$, $H(t)$ is real. At a zero $s=1/2+\ii t$,
+\[
+ L'(s)=-\ii\e^{\ii\alpha(s-1/2)}H'(t)/(qG(s)).
+\]
+For $V,R$ the forced central zero has $H'(0)=G(1/2)L'(1/2)$.
+The strictly positive derivative enclosures in Lemma~\ref{lem:zeros}
+prove its exact order.
+
+\subsection*{A common error calculation}
+Let $\Delta=2\pi/P$, $x_j=j\Delta$, $0\le j\le J_0$. Reflect
+the spatial grid by conjugation, with half weight at the origin
+before reflection. Write $\delta=A-\alpha$, $p=\beta-\alpha$,
+$b=\beta+\alpha$, $S=\e^{\delta T}$ and $X>J_0\Delta$.
+For \eqref{eq:double} use the inner grid
+$v=(k+e/2)\tau$, $\tau=\Delta/4$, $L_0-e\le k\le R_0$,
+$e=0$ or 1. Denote the individual quadratic runs for $D=5,41,205$
+by $\mathcal D$ and those for $D\in S_*$ by $S_*$ in the tables.
+\[
+\begin{array}{c|rrrrrrr}
+ &T&P&J_0&\delta&A-\beta&L_0&R_0\\\hline
+ V&256&480&900&1/4&1/64&-2352&1072\\
+ \mathcal D&256&480&480&1/4&1/64&-&-\\
+ R_1&32&112&300&2&1/4&-800&464\\
+ R_2&32&128&344&\pi&1/4&-912&520\\
+ S_*&32&256&480&\pi/4&\pi/4-0.65&-&-
+\end{array}
+\]
+The two $R$ grids are rotated and unrotated respectively. Write
+$K_0^*$ for the cutoff, $D_0,B_0$ for Taylor degrees on the
+line and upper edge. The final column gives the permitted analytic
+error after multiplication by $\e^{\delta t}$ at real height $t$.
+\[
+\begin{array}{c|rrrrrrr}
+ &m&M&X&K_0^*&D_0&B_0&\text{Error}\\\hline
+ V,\mathcal D&0.01&10^{16}&16&260&78&184&10^{-28}\\
+ R_1&0.1&10^{14}&18&260&96&216&10^{-28}\\
+ R_2&0.1&10^{14}&18&300&96&216&10^{-28}\\
+ S_*&0.2&10^{18}&12&260&80&180&10^{-39}
+\end{array}
+\]
+
+For $x\ge0$ the absolute sums and integrals are bounded by
+$M\e^{-5x/2}$. In \eqref{eq:double} this holds for $|y|\le\beta$
+or, at $y=\alpha$, on shifting $v$ by $\pm\ii p/2$. Both
+real damping coefficients are at least $\cos(l\beta/2)>m$.
+For $a=3/l$, extract $(\lambda n\e^{x-v})^{-3}$ in absolute
+value from the first exponential at real $v$. Use
+$(a/\e)^a<2$, $\zeta(3)^d<3$, and the integral plus $\tau$
+times the maximum for a shifted grid of the unimodal function
+$\exp(3v-m\e^{lv})$. The constant needed is at most
+\[
+ \frac{6l^2}{\lambda^3 m^a}
+ \left(\frac{\Gamma(a)}{l m^a}+\tau(a/(m\e))^a\right)<M .
+\]
+For \eqref{eq:single} the cosine is $\cos(2\beta)>m$ and
+$4\zeta(3)/(\lambda^{3/2}m^{(3+\nu)/2})<M$ suffices, by extracting
+power $(3+\nu)/2$ of the exponential argument. On the actual
+unshifted inner contour the damping coefficient $c=\cos(l\alpha/2)$
+or $\cos(2\alpha)$ exceeds $4m$.
+
+Put $K'=K_0^*$ and $C=S(2J_0+1)\Delta(1+X)$. We give the
+bounds used in the programs, including the once differentiated
+transform on the real axis and the values at $T-\ii u$,
+$0\le u\le3/2$.
+\begin{enumerate}
+\item Poisson summation on the outer grid introduces copies
+$H(t+kP)$. Move up by $p$ for $k>0$ and down by $b$ for $k<0$.
+The derivative costs at most $|x|+2\beta$, and the edge costs
+$\e^{3|x|/2}$. After amplification the error is at most
+\[
+ 2M(2+2\beta)\left(
+ \frac{\e^{(\delta-p)T-pP}}{1-\e^{-pP}}+
+ \frac{S\e^{-b(P-T)}}{1-\e^{-bP}}\right).
+\]
+For $S_*$ bound each fraction by
+$\e^{-\beta(P-T)}/(1-\e^{-\beta P})$.
+Inner Poisson summation adds at most $2CM/(\e^{4Pp/2}-1)$
+in the double case. A half-step shift changes only unit phases.
+\item The omitted outer points contribute at most
+$2S\Delta M\e^{-K'}/(1-\e^{-\Delta/2})$.
+The relevant cutoff inequalities are
+$c(\lambda\e^{J_0\Delta})^{l/2}>K'$ in the double case and
+$c\lambda\e^{2J_0\Delta}>2K'$ otherwise. Extract half the
+decay, using $(1+x)\e^{-x}\le\e^{-x/2}$ beyond the cutoff.
+\item In the double case
+$c\e^{l R_0\tau}>K'$ and $c(\lambda\e^{-L_0\tau})^l>K'$.
+At retained points write $w=x-v$, so $v\ge-w$. Skip the sum
+when $c\e^{-lw}\ge K'$ and otherwise keep terms through
+\[
+ \left\lceil (K'/c-\e^{-lw})^{1/l}/(\lambda\e^w)\right\rceil.
+\]
+Alternatively keep all terms through $N_0=35000$ for $V$ or
+3000000 for $R$, since $2c(\lambda(N_0+1))^{l/2}>K'$.
+For a single gamma factor keep through
+$\lceil\sqrt{K'/(c\lambda\e^{2x})}\rceil$. The omitted terms
+on the entire grid lose at least $3K'/4$ in the exponent while
+retaining the majorant above. Their error is at most $CM\e^{-3K'/4}$.
+\item For the fixed cutoff use $e=0$ and bin by a near integer
+$b_n$ to $\log n/\tau$. With
+$z_v=\e^{\ii l\alpha/2}(\lambda\e^{v\tau})^l$ and
+$t_n=((n\e^{-b_n\tau})^l-1)/c$, the first exponential at
+$u=4j-k$ is $\exp(-z_{u+b_n}(1+ct_n))$. The program checks
+$|t_n|<1/64$. On the complex unit disk the exponential has
+modulus at most one since $\Rea z_v=c|z_v|$. Use 54 Taylor
+terms, convolving the bin moments with
+$\e^{-z_v}(-cz_v)^j/j!$. All convolutions are linear, with
+reversal of the moment indices and zero padding. The additional
+bound by Cauchy's inequality is
+\[
+ C\e^{2X}l^2\tau(R_0-L_0+1)
+ \sum_{n\le N_0}|a_n|\,64^{-54}\frac{64}{63}.
+\]
+The factor $\e^{2X}$ covers the prefactor and complex edge.
+For $V$ the other two runs use the variable cutoff with $e=0,1$.
+Both $R$ runs use the fixed cutoff.
+\item The finite weights have sum of moduli below $10^{10}$.
+At real centers $k/4$ the Taylor coefficients are obtained by
+multiplying by $(\ii x_j)^h/h!$ at order $h$ and taking twice
+the real part of the discrete Fourier transform at $-k$ modulo
+$4P$. At $T$ form a longer series and retain its complex value
+on complex displacements. Put $u=0.126 X$, $v=1.5X$. The two
+Taylor errors, including the line derivative, are bounded by
+\[
+ S\,10^{10}X\e^u u^{D_0}/D_0!,
+ \qquad S\,10^{10}\e^v v^{B_0+1}/(B_0+1)! .
+\]
+Every real evaluation checks the displacement is below $0.126$.
+\end{enumerate}
+The programs check the sums of these bounds against the error
+column. The corresponding unscaled radii are added in each
+coordinate. Ball arithmetic \cite{Arb} encloses rounding errors
+separately. Working precisions in bits are 288 for $V,\mathcal D$,
+352 for $R$ and 256 for $S_*$. For the two initial sign tests
+use 448 and 152 bits, respectively.
+
+For $V$ an additional real check evaluates
+$2\int_0^\infty x h_0(x)\,\dd x/G(1/2)$, using the Bessel tail
+above at $x=j/16$, $1\le j\le160$. The integrand before division
+extends evenly. Shifting by $\pm\ii$ and using $2\lambda\e^{10}>600$
+bounds the errors before division by
+\[
+ 8M/(\e^{32\pi}-1)+
+ 2M\e^{-300}/(16(1-\e^{-1/32}))<10^{-24}.
+\]
+The result overlaps each rotated derivative enclosure.
+
+\subsection*{Counting and recording the roots}
+Start at $2+\ii T$ with the principal argument of $L$, valid
+because $d\log\zeta(2)<\pi$. Continue to $1/2+\ii T$ by
+bisecting until the image of each segment is certified in a
+coordinate open half-plane. The principal argument of the final
+value times the conjugate of the initial value then gives the
+increment. Write $\varphi$ for the resulting continuous argument.
+For each self-dual entire completion the total count is
+\[
+ \frac2\pi\big(\Ima\log G(1/2+\ii T)+\varphi\big).
+\]
+Indeed follow the rectangle $[-1,2]+\ii[-T,T]$ from the lower
+midpoint around the right half to the upper midpoint. Reflection
+across the critical line gives the same increment on the other
+half. The two horizontal edges on the right are conjugate and
+the gamma logarithm is continued from positive real arguments.
+The computation proves nonvanishing on the boundary. The Euler
+product and reflection exclude zeros outside the vertical sides.
+For $V,R$ the respective $\varphi$ are approximately $-1.943417$
+and $1.159021$, giving 1307 and 199. The count lies within
+$1/8$ of the verified integer.
+
+Scan with step $1/128$ ($1/64$ for $S_*$), testing strict signs
+and bisecting each sign change to width $2^{-64}$. For negative
+signs of the functional equation check $H'>0$ throughout the
+first step from the forced zero. Each integer row $(k,a,b)$
+certifies
+\begin{equation}\label{eq:box}
+ k<2^{64}\gamma<k+1,\quad
+ |2^{34}\Rea L'(\rho_\gamma)-a|<1,\quad
+ |2^{34}\Ima L'(\rho_\gamma)-b|<1 .
+\end{equation}
+The derivative is evaluated over the entire root interval.
+Conjugation sends this row to $(-k-1,a,-b)$. In the order of
+$S_*$ displayed above the individual positive counts are
+\[
+ 10,\ 14,\ 14,\ 16,\ 9,\ 11,\ 19,\ 19,\ 19,\ 22,\ 22,\ 24,\ 17,\ 28,\ 27 .
+\]
+The disjoint sign changes, their reflections and the verified
+central orders exhaust the count in every case. This proves
+Lemma~\ref{lem:zeros}, including simplicity. To compare intervals
+with positive indices $k_1<k_2$ use
+$(k_2-k_1\pm1)2^{-64}$ as the two spacing bounds.
+
+\section{The twist evaluations}\label{app:extension}
+
+For \eqref{eq:twist} it suffices to evaluate one member of each
+conjugate pair. At $s=1/2+u$ real the product equals $|L(s)|^2$,
+whereas at $\rho_b$ the modulus is
+$|L(1/2+\ii b)|\,|L(1/2-\ii b)|$. The two signs are evaluated
+separately. Use \eqref{eq:single} with $\nu=0$ and
+$\lambda=\pi/(qd)$, or \eqref{eq:double} with $l=2$ and
+$\lambda=\pi/(205q)$, inserting the twisted coefficients.
+Here $q$ denotes the prime. A primitive root modulo $q$ is sent
+to $\exp(2\pi\ii/3)$, using integer pairs for $(a+\ii b\sqrt3)/2$.
+
+The following grids are unrotated, with $M=10^{18}$, $m=1/5$,
+$X=16$, cutoff 260 and 256 bits. The ratio $a=\Delta/\tau$
+specifies the inner spacing.
+\[
+\begin{array}{l|rrcrrrr}
+ &P&J_0&\beta&a&L_0&R_0&e\\\hline
+ \text{linear}&256&480&0.65&-&-&-&-\\
+ \text{plane, grouped}&144&360&5/4&4&-1088&288&0\\
+ \text{plane, direct}&134&332&4/3&2&-512&136&1
+\end{array}
+\]
+The mass and truncation checks of Appendix~\ref{app:zero} apply
+with $c=1$. Use a fixed cutoff $\lceil130/\lambda\rceil$ in
+the grouped case and the variable cutoff for the direct sum.
+In the plane case put
+\[
+ E=\frac{2M}{\exp(aP\beta/2)-1}+E_g,\qquad
+ E_g=4\e^8\tau(R_0-L_0+1)A_0\,64^{-54}\frac{64}{63}
+\]
+for the grouped computation, with $A_0$ the sum of the absolute
+integer coefficients in both coordinates. Put $E_g=0$ for direct
+summation and $E=0$ in degree one. The bound on the error at
+$x=0$ is $E+M\e^{-195}$. Each enclosed $h_0(0)$ excludes zero.
+Since $h_0(0)=\ve\overline{h_0(0)}$, choose phase
+$p_0=\overline{h_0(0)}/|h_0(0)|$ and positive-grid weights
+$w_j=\Delta p_0 h_0(x_j)$ with half weight at zero.
+
+On $0\le u\le1/2$, the real and imaginary parts of
+$p_0\Lambda(1/2+u)$ are approximated by
+\[
+ 2\sum_j\Rea(w_j)\cosh(ux_j),\qquad
+ 2\sum_j\Ima(w_j)\sinh(ux_j).
+\]
+A coordinate excludes zero on the whole interval for every
+factor. At each signed ordinate use the real Taylor polynomial
+of degree two at the signed midpoint, radius $r_0=2^{-65}$,
+and evaluate the gamma modulus over the whole interval.
+The common error bound is
+\begin{align*}
+ &\frac{4M\e^{-\beta(P-38)}}{1-\e^{-\beta P}}+
+ \frac{2\Delta M\e^{-260}}{1-\e^{-\Delta}}\\
+ &\quad +(2J_0+1)\Delta(M\e^{-195}+\e^X E)
+       +10^{10}(Xr_0)^3/6 <10^{-33}.
+\end{align*}
+Indeed $|\Rea t|\le38$, $|\Ima t|\le1$ in \eqref{eq:H}. The
+integral of $\e^{-3|x|/2}$ is $4/3$ and the omitted terms retain
+their spatial envelope. The last term uses the third derivative
+on a real interval and the checked weight norm. Dividing by
+$|G|$ gives the paired values used in the proof. The linear pairs
+also agree with direct Dirichlet function evaluations. The two
+plane grids give overlapping enclosures. For example at $q=67$
+the deviation of $|H_q(\rho_b)|$ from $0.00017630358$ is below
+$6\cdot10^{-12}$.
+
+\subsection*{The order change}
+For $L_*$ put $\lambda=\pi/820$. Then
+\[
+ G_*(s)=\lambda^{-s}\Gamma((s+1)/2)^2,\qquad
+ h_*(\log Y)=4\lambda Y^{3/2}\sum_n n a_n\chi_{-4}(n)
+ K_0(2\lambda nY).
+\]
+This follows by shifting the two gamma arguments in
+\eqref{eq:double}. For $Y\ge1/2$ sum to
+$\lceil125/(2\lambda Y)\rceil\le33000$. With
+$d_0=1-\e^{-0.003}$ a bound before $Y^{3/2}$ is
+\[
+ 84\lambda\e^{-125}
+ (33000^2/d_0+66000/d_0^2+2/d_0^3).
+\]
+Indeed $2\lambda Y>0.003$, the Bessel prefactor is below 21,
+and one sums a quadratic times a geometric progression.
+The values at $Y=2,1/2$ have opposite signs, approximately
+$\pm6.46391811$, so the root number is $-1$. Check
+\[
+ \Lambda_*'(1/2+u)=2\int_0^\infty xh_*(x)\cosh(ux)\,\dd x>0
+ \qquad(0\le u\le1/2).
+\]
+At 320 bits use $P=88$, $J_0=168$, $\beta=5/4$, $m=1/5$ and
+$M=10^{18}$. Extracting the fourth inverse power of
+$\lambda n\e^{x-v}$ gives the envelope constant
+$12/(\lambda^3m^4)<M$ by the double integral. With the Bessel
+tail already in each ball, add
+\[
+ \frac{4M(2+2\beta)}{\e^{P\beta}-1}
+ +\frac{2\Delta M\e^{-260}}{1-\e^{-\Delta/2}}<10^{-24}.
+\]
+This proves positivity on the full interval and gives
+\[
+ 8.84496956693528849<L_*'(1/2)<8.84496956693528851.
+\]
+Use the unrotated linear grid above with $\nu=1$ for the other
+four twists, the same real interval and a total error below
+$10^{-24}$ by the linear estimate with zero real frequency.
+The four real enclosures are positive.
+
+\section{Reproduction}\label{app:rep}
+The accompanying directory \code{artin-mellin/certificate} is
+shared with the paper on Mellin computation. The sources and
+tables may be moved together. In that directory use Python 3.13.1
+with \code{python-flint} 0.9.0 (FLINT 3.6.0) and run
+\begin{verbatim}
+python -B verify_round3.py
+python -B hurwitz_check.py
+\end{verbatim}
+The first command starts with \code{signed_zeros.py} and
+\code{quaternion_sum.py}, including the required zeta and
+quadratic data. It then verifies the tensor and quadratic tables,
+the simultaneous comparisons and the two kinds of twists.
+The files \code{zeros-42025.txt} and \code{zeros-23040000.txt}
+use \eqref{eq:box}. The table \code{quadratic-32.txt} prefixes
+each row with its discriminant. All numerical thresholds use strict
+interval inequalities or exact integers. Character labels in the
+principal terms are checked over whole periods. The second command checks the zeta slope bounds and
+recomputes the principal terms for $F,U,U_g$ from the certified boxes,
+using a separate Kronecker calculation and
+\[
+ L_D(s)=|D|^{-s}\sum_{a=1}^{|D|}\chi_D(a)
+                 \zeta(s,a/|D|).
+\]
+It also computes the sine-vector quotients directly. The checks
+share the ball arithmetic library. They depend on its enclosures
+and on the stated analytic error bounds.
+
+\begin{thebibliography}{9}
+
+\bibitem{BT} D. G. Best and T. S. Trudgian,
+\emph{Linear relations of zeroes of the zeta-function},
+Math. Comp. \textbf{84} (2015), no.~294, 2047--2058.
+\doi{10.1090/S0025-5718-2014-02916-5}.
+
+\bibitem{Booker} Andrew R. Booker, \emph{Artin's conjecture, Turing's
+method, and the Riemann hypothesis}, Experiment. Math. \textbf{15}
+(2006), no.~4, 385--407. \doi{10.1080/10586458.2006.10128976}.
+
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\emph{Integral representations of modified Bessel functions},
+\href{https://dlmf.nist.gov/10.32#E9}{Eq.~10.32.9}.
+
+\bibitem{HKMS} Daniel Hu, Ikuya Kaneko, Spencer Martin and Carl
+Schildkraut, \emph{On a Mertens-type conjecture for number fields},
+Math. Proc. Cambridge Philos. Soc. \textbf{177} (2024), no.~3,
+481--523. \doi{10.1017/S0305004124000306}.
+
+\bibitem{Arb} Fredrik Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66}
+(2017), no.~8, 1281--1292. \doi{10.1109/TC.2017.2690633}.
+
+\bibitem{Milne} J. S. Milne, \emph{Class Field Theory}, version 4.03,
+2020. \href{https://www.jmilne.org/math/CourseNotes/CFTc.pdf}{Course notes}.
+
+\bibitem{Ng} Nathan Christopher Ng, \emph{Limiting distributions and
+zeros of Artin $L$-functions}, Ph.D. thesis, University of British
+Columbia, 2000. \href{https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf}{Full text}.
+
+\bibitem{Omar} Sami Omar, \emph{Central values of Artin $L$-functions
+for quaternion fields}, in \emph{Algorithmic Number Theory},
+Lecture Notes in Comput. Sci., vol.~1838, Springer, Berlin, 2000,
+pp.~449--458. \doi{10.1007/10722028_29}.
+
+\bibitem{Omar2} Sami Omar, \emph{On Artin $L$-functions for octic
+quaternion fields}, Experiment. Math. \textbf{10} (2001), no.~2,
+237--245. \doi{10.1080/10586458.2001.10504445}.
+
+\end{thebibliography}
+\end{document}
